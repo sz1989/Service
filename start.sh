@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-OLLAMA_MODEL="llama3.2:1b"
+OLLAMA_MODEL="qwen3:8b"
 OLLAMA_EMBEDDING_MODEL="nomic-embed-text"
 WITH_OLLAMA=false
 

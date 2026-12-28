@@ -8,7 +8,7 @@ All HTTP examples assume the API is running via `dotnet run --project src/Servic
 
 ## 1. Chat endpoint (Ollama LLM)
 
-`GET /Chat?question=...` → `ChatController` → injected `IChatClient` (an `OllamaApiClient` registered in `Program.cs`) → Ollama at `http://localhost:11434`, model `llama3.2:1b`.
+`GET /Chat?question=...` → `ChatController` → injected `IChatClient` (an `OllamaApiClient` registered in `Program.cs`) → Ollama at `http://localhost:11434`, model `qwen3:8b`.
 
 ### Prerequisites — Ollama running locally
 
@@ -20,10 +20,13 @@ brew install ollama
 ollama serve
 
 # Pull the model used by Utility.Talk
-ollama pull llama3.2:1b
+ollama pull qwen3:8b
+
+# Pull the separate embedding model used for document search
+ollama pull nomic-embed-text
 
 # Sanity-check the model directly
-ollama run llama3.2:1b "Why is the sky blue?"
+ollama run qwen3:8b "Why is the sky blue?"
 
 # Confirm the API is up
 curl http://localhost:11434/api/tags
@@ -63,14 +66,17 @@ Set via configuration (`appsettings.json`, env vars, or user-secrets):
 ```json
 "Ollama": {
   "Endpoint": "http://localhost:11434",
-  "Model": "llama3.2:1b"
+  "Model": "qwen3:8b",
+  "EmbeddingModel": "nomic-embed-text"
 }
 ```
 
 ```bash
 # e.g. override per-run with environment variables
-Ollama__Model=llama3.1:8b dotnet run --project src/Service
+Ollama__Model=qwen3:8b dotnet run --project src/Service
 ```
+
+Chat uses Qwen3; document search continues to use `nomic-embed-text` embeddings.
 
 ---
 

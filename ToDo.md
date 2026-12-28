@@ -23,6 +23,3 @@ builder.Host.UseDefaultServiceProvider(options =>
     options.ValidateOnBuild = true;   // checks the whole graph at startup
 });
 ```
-
-this is b
-this is CC

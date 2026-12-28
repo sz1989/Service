@@ -18,7 +18,7 @@ public class Program
 
         builder.Services.AddSingleton(_ => new OllamaApiClient(
             new Uri(builder.Configuration["Ollama:Endpoint"] ?? "http://localhost:11434"),
-            builder.Configuration["Ollama:Model"] ?? "llama3.2:1b"));
+            builder.Configuration["Ollama:Model"] ?? "qwen3:8b"));
         builder.Services.AddSingleton<IChatClient>(sp => sp.GetRequiredService<OllamaApiClient>());
 
         // Separate client instance: embeddings need a model built for that purpose

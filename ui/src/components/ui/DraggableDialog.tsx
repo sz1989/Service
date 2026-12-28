@@ -1,14 +1,15 @@
-import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode, type RefObject } from "react";
 import styles from "./DraggableDialog.module.css";
 
 interface DraggableDialogProps {
     title: string
     onClose: () => void
     children: ReactNode
+    initialFocusRef?: RefObject<HTMLElement | null>
 }
 
 // A modal <dialog> with a caption bar that can be dragged. Mount it to show it, unmount it to hide it.
-export function DraggableDialog({ title, onClose, children }: DraggableDialogProps) {
+export function DraggableDialog({ title, onClose, children, initialFocusRef }: DraggableDialogProps) {
     const titleId = useId()
     const dialogRef = useRef<HTMLDialogElement>(null)
 
@@ -17,8 +18,9 @@ export function DraggableDialog({ title, onClose, children }: DraggableDialogPro
         if (!dialog) return
 
         dialog.showModal()
+        initialFocusRef?.current?.focus()
         return () => dialog.close()
-    }, [])
+    }, [initialFocusRef])
 
     // The dialog stays centered by CSS; dragging only adds a translate offset on top of that.
     const [offset, setOffset] = useState({ x: 0, y: 0 })
